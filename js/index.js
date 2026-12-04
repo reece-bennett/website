@@ -1,20 +1,26 @@
 const $ = selectors => document.querySelector(selectors);
 
 const header = $("header");
-const headerHeight = header.offsetHeight;
-const yPos = $("#about").offsetTop - headerHeight;
+if (header) {
+  const headerHeight = header.offsetHeight;
+  const about = $("#about");
+  const yPos = about ? about.offsetTop - headerHeight : 0;
 
-function checkHeader() {
-  if (window.pageYOffset >= yPos) {
-    header.classList.add("shown");
-  } else {
-    header.classList.remove("shown");
+  function checkHeader() {
+    if (window.pageYOffset >= yPos) {
+      header.classList.add("shown");
+    } else {
+      header.classList.remove("shown");
+    }
   }
-};
 
-window.onscroll = checkHeader;
-checkHeader();
+  window.onscroll = checkHeader;
+  checkHeader();
 
-$("#navbar-button").addEventListener("click", () => {
-  header.classList.toggle("open");
-});
+  const navbarButton = $("#navbar-button");
+  if (navbarButton) {
+    navbarButton.addEventListener("click", () => {
+      header.classList.toggle("open");
+    });
+  }
+}

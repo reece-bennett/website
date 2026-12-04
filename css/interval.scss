@@ -1,0 +1,233 @@
+@import "normalize";
+
+$interval-bg: #faf9f6;
+$interval-panel: #ffffff;
+$interval-text: #282826;
+$interval-muted: #77766f;
+$interval-border: #deddd7;
+$interval-accent: #72856d;
+$interval-accent-soft: #edf1ea;
+
+/* Box-sizing with inheritance */
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+html {
+  background: $interval-bg;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background: $interval-bg;
+  color: $interval-text;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+nav {
+  padding: 24px 16px;
+  max-width: 980px;
+  margin: 0 auto;
+
+  a {
+    color: $interval-muted;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &:hover {
+      color: $interval-text;
+      text-decoration: underline;
+    }
+  }
+}
+
+main {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 16px;
+
+  @media (min-width: 760px) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: 24px;
+    padding: 0px 16px;
+  }
+}
+
+.interval-main,
+.interval-settings {
+  background: $interval-panel;
+  border: 1px solid $interval-border;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(40, 40, 38, 0.06);
+}
+
+.interval-main {
+  min-width: 0;
+  min-height: 320px;
+  padding: 24px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  @media (min-width: 760px) {
+    min-height: 390px;
+    padding: 32px 24px 24px;
+  }
+}
+
+.interval-round {
+  margin: 0 0 28px;
+  color: $interval-muted;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.interval-phase {
+  margin: 0 0 6px;
+  color: $interval-accent;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.interval-digits {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: $interval-text;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(3.25rem, 18vw, 7rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1;
+  transform-origin: center;
+
+  &.is-flashing {
+    color: $interval-accent;
+    opacity: 0.38;
+  }
+}
+
+.interval-controls {
+  width: 100%;
+  max-width: 360px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  @media (min-width: 760px) {
+    margin-top: 34px;
+  }
+
+  button {
+    min-height: 52px;
+    border-radius: 10px;
+    border: 1px solid $interval-border;
+    background: $interval-panel;
+    color: $interval-text;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+
+    &:hover {
+      border-color: $interval-accent;
+    }
+
+    &:focus-visible,
+    &:active {
+      outline: 3px solid $interval-accent-soft;
+      outline-offset: 2px;
+    }
+  }
+
+  #start-button {
+    border-color: $interval-accent;
+    background: $interval-accent;
+    color: #ffffff;
+
+    &:hover {
+      background: #667a62;
+    }
+  }
+}
+
+.interval-settings {
+  padding: 24px;
+
+  h2 {
+    margin: 0 0 22px;
+    font-size: 1.35rem;
+  }
+}
+
+.interval-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.interval-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: 12px;
+
+  label {
+    color: $interval-muted;
+    font-weight: 700;
+  }
+
+  input {
+    width: 112px;
+    min-height: 48px;
+    border: 1px solid $interval-border;
+    border-radius: 8px;
+    background: $interval-panel;
+    color: $interval-text;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+
+    &:disabled {
+      background: #f3f3ef;
+      color: $interval-muted;
+    }
+
+    &:focus-visible {
+      border-color: $interval-accent;
+      outline: 3px solid $interval-accent-soft;
+    }
+  }
+}
+
+.interval-no-script {
+  margin: 16px;
+  text-align: center;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .interval-digits {
+    transition: none;
+  }
+}
