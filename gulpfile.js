@@ -23,12 +23,21 @@ function css() {
   .pipe(server.stream());
 }
 
-function js() {
-  return src("js/*.js", { sourcemaps: true })
-    .pipe(concat("script.min.js"))
+const jsBundles = {
+  "index.min.js": ["js/index.js", "js/smoothScroll.js"],
+  "interval.min.js": ["js/interval.js"]
+};
+
+const jsTasks = Object.entries(jsBundles).map(([name, files]) => {
+  const task = () => src(files, { sourcemaps: true })
+    .pipe(concat(name))
     .pipe(terser())
-  .pipe(dest("build/js", { sourcemaps: "." }));
-}
+    .pipe(dest("build/js", { sourcemaps: "." }));
+  task.displayName = `js:${name}`;
+  return task;
+});
+
+const js = parallel(...jsTasks);
 
 function assets() {
   return src(["assets/**/*", "favicon/generated/*"])
