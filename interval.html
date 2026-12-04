@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f6" />
+  <title>Interval Timer</title>
+  <link rel="stylesheet" href="css/interval.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+    </nav>
+  </header>
+
+  <main id="interval-timer">
+    <section class="interval-main">
+      <p class="interval-round" id="timer-round">Round 1 of 8</p>
+      <p class="interval-phase" id="timer-phase">Ready</p>
+      <p class="interval-digits" id="timer-digits">0:30</p>
+
+      <div class="interval-controls">
+        <button type="button" id="start-button">Start</button>
+        <button type="button" id="reset-button">Reset</button>
+      </div>
+    </section>
+
+    <aside class="interval-settings">
+      <h2 id="settings-title">Settings</h2>
+      <div class="interval-fields">
+        <div class="interval-field">
+          <label for="work-input">Work duration</label>
+          <input id="work-input" type="text" value="30" inputmode="numeric" />
+        </div>
+        <div class="interval-field">
+          <label for="rest-input">Rest duration</label>
+          <input id="rest-input" type="text" value="15" inputmode="numeric" />
+        </div>
+        <div class="interval-field">
+          <label for="rounds-input">Rounds</label>
+          <input id="rounds-input" type="text" value="8" inputmode="numeric" />
+        </div>
+      </div>
+    </aside>
+
+    <noscript>
+      <p class="interval-no-script">JavaScript is required to run the interval timer.</p>
+    </noscript>
+  </main>
+
+  <script src="js/interval.min.js"></script>
+</body>
+
+</html>
