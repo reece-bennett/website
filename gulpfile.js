@@ -13,14 +13,14 @@ function clean() {
 
 function html() {
   return src("html/*.html")
-  .pipe(dest("build"));
+    .pipe(dest("build"));
 }
 
 function css() {
   return src("css/*.scss", { sourcemaps: true })
-  .pipe(sass({ outputStyle: "compressed" }).on("error", sass.logError))
-  .pipe(dest("build/css", { sourcemaps: "." }))
-  .pipe(server.stream());
+    .pipe(sass({ outputStyle: "compressed" }).on("error", sass.logError))
+    .pipe(dest("build/css", { sourcemaps: "." }))
+    .pipe(server.stream());
 }
 
 const jsBundles = {
@@ -79,7 +79,7 @@ function cleanRepo() {
 }
 
 function clone(done) {
-  git.clone("git@github.com:reece-bennett/website.git", {args: "-n -b gh-pages repo"}, err => {
+  git.clone("git@github.com:reece-bennett/website.git", { args: "-n -b gh-pages repo" }, err => {
     if (err) throw err;
     done();
   });
@@ -94,12 +94,12 @@ function commit() {
   const dateString = moment().local().format("YYYY-MM-DD hh:mm:ss A");
 
   return src("repo/*")
-    .pipe(git.add({cwd: "repo"}))
-    .pipe(git.commit(`Site built ${dateString}`, {cwd: "repo"}));
+    .pipe(git.add({ cwd: "repo" }))
+    .pipe(git.commit(`Site built ${dateString}`, { cwd: "repo" }));
 }
 
 function push(done) {
-  git.push("origin", "gh-pages", {cwd: "repo"}, err => {
+  git.push("origin", "gh-pages", { cwd: "repo" }, err => {
     if (err) throw err;
     done();
   })

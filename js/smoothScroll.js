@@ -4,7 +4,7 @@
 */
 
 function getElementY(query) {
-  return window.pageYOffset + document.querySelector(query).getBoundingClientRect().top - headerHeight;
+  return window.pageYOffset + document.querySelector(query).getBoundingClientRect().top - header.offsetHeight;
 }
 
 function doScrolling(element, duration) {
